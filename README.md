@@ -7,7 +7,7 @@ clean Word and PDF files for a set number of days. No client accounts: work is s
 ## How it works
 
 - `index.html`, `js/client.js`: the site clients use (watermarked preview until paid).
-- `js/doc.js`: the house-style layout, shared by the preview and the downloads.
+- `js/doc.js`: the CV layouts (Classic, Modern, Executive, Compact, Graduate), shared by the preview and the downloads.
 - `api/ai.js`: writes, changes and reviews CVs and letters with Claude (your API key, on the server).
 - `api/pay.js`: sends an EcoCash/OneMoney PIN prompt through Paynow.
 - `api/status.js`: checks the payment with Paynow and, once paid, issues a signed unlock pass

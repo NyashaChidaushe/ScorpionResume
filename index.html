@@ -31,9 +31,39 @@ h1,h2{font-family:var(--serif)}
 .brand{font:700 19px/1.2 var(--serif);color:var(--acc)}
 .brand b{font-weight:400;color:var(--ink)}
 .tag{font-size:13px;color:var(--mute)}
-.intro{padding-block:26px 22px}
-.intro h1{font-size:clamp(23px,2.6vw,29px)}
-.intro p{color:var(--mute);margin:6px 0 0;max-width:80ch}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.links a:not(.btn){color:var(--ink);text-decoration:none;font-weight:600}.links a:not(.btn):hover{color:var(--acc)}
+a.btn{text-decoration:none}.links a.btn{min-height:38px}
+@media(max-width:640px){.links a:not(.btn){display:none}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero{background:var(--surface)}
+.hero>.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px 56px;align-items:center;padding-block:clamp(28px,5vw,60px)}
+@media(max-width:860px){.hero>.wrap{grid-template-columns:minmax(0,1fr)}}
+.badge{display:inline-block;margin:0 0 14px;padding:3px 12px;border:1px solid var(--line);border-radius:99px;background:var(--sunk);font-size:13px;font-weight:600;color:var(--acc)}
+.hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.15}
+em{font-style:normal;color:var(--acc)}
+#offer{font-size:17px;color:var(--mute);margin:14px 0 22px;max-width:56ch}
+.btn.big{min-height:50px;padding-inline:28px;font-size:16px}
+.ticks{list-style:none;margin:22px 0 0;padding:0}.ticks li{margin:5px 0}.ticks li::before{content:"\2713";color:var(--ok);font-weight:700;margin-inline-end:10px}
+.revcard{background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 34px #0000001a;padding:clamp(18px,2.4vw,30px);text-align:center}
+.revcard h2{font-size:22px;margin-bottom:6px}
+.revcard .lede{margin-bottom:6px}
+.revcard .drop{padding:30px 14px}
+.btn.outline{width:100%;margin-top:14px;border-color:var(--acc);color:var(--acc)}
+#heroOut{text-align:start}
+.band{padding-block:48px;background:var(--surface);border-top:1px solid var(--line)}
+.band.alt{background:var(--sunk)}
+.band h2{font-size:26px;text-align:center;margin-bottom:24px}
+.narrow{max-width:720px}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none;counter-reset:how}
+@media(max-width:860px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.how{grid-template-columns:minmax(0,1fr)}}
+.how li{counter-increment:how;border-top:2px solid var(--acc);padding-top:12px}
+.how li::before{content:counter(how);font:700 22px var(--serif);color:var(--acc)}
+.how h3{font-size:16px;margin:4px 0}.how p{margin:0;color:var(--mute)}
+.plan{max-width:420px;margin:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px 28px}
+.plan .price{margin-top:0}.plan ul{padding-inline-start:20px}.plan li{margin:5px 0}.plan .btn{width:100%}
 .stepbar{background:var(--surface);border-block:1px solid var(--line)}
 .stepbar .wrap{display:flex}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,640px)}
@@ -124,7 +154,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:start;
 .vbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 .pages{font-size:13px;color:var(--mute);margin-inline-start:auto}.pages.over{color:var(--bad);font-weight:600}
 .stage{position:relative;width:100%;overflow:hidden}
-.sheet{--w:794px;--h:1123px;width:var(--w);background-color:#fff;color:#000;padding:var(--mg);font:var(--fs)/1.22 "Times New Roman",Tinos,Times,serif;box-shadow:0 1px 4px #0003;transform-origin:0 0;position:relative;min-height:var(--h);
+.picker{margin-bottom:16px}.picker h3{font-size:14px;margin-bottom:8px}
+.tpls{display:flex;gap:10px;overflow-x:auto;padding:3px}
+.tpls button{flex:none;background:none;border:0;padding:0;cursor:pointer;font-size:13px;font-weight:600;color:var(--mute);text-align:center}
+.tpls .mini{display:block;width:95px;height:134px;overflow:hidden;background:#fff;border:1px solid var(--edge);border-radius:3px;margin-bottom:4px;text-align:start}
+.tpls .mini .sheet{transform:scale(.117);box-shadow:none;pointer-events:none}
+.tpls button[aria-pressed=true]{color:var(--ink)}
+.tpls button[aria-pressed=true] .mini{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.sample{position:absolute;top:10px;right:10px;background:var(--acc);color:var(--on-acc);font-size:12px;font-weight:600;padding:3px 10px;border-radius:3px}
+.sheet{--w:794px;--h:1123px;width:var(--w);background-color:#fff;color:#000;padding:var(--mg);font:var(--fs)/1.22 var(--ff);box-shadow:0 1px 4px #0003;transform-origin:0 0;position:relative;min-height:var(--h);
   background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--h) - 1px),#b3261e calc(var(--h) - 1px),#b3261e var(--h))}
 .sheet.Letter{--w:816px;--h:1056px}
 .locked .sheet{user-select:none;-webkit-user-select:none}
@@ -150,6 +188,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:start;
 .sheet .cg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px 10px}
 .sheet .gap{margin-bottom:12px}.sheet .sig{margin-top:6px;margin-bottom:34px}
 .sheet.letter{line-height:1.3}
+.sheet .nm,.sheet h4{color:var(--hc)}.sheet h4,.sheet .ct.rule{border-color:var(--hc)}
+.sheet.t-modern .nm,.sheet.t-modern .ct,.sheet.t-modern .hl,.sheet.t-compact .nm,.sheet.t-compact .ct,.sheet.t-compact .hl,.sheet.t-graduate .nm,.sheet.t-graduate .ct,.sheet.t-graduate .hl{text-align:left}
+.sheet.t-modern .hl,.sheet.t-compact .hl,.sheet.t-graduate .hl,.sheet.t-executive .hl{border:0;padding:0;font-size:calc(var(--fs) + .5pt)}
+.sheet.t-executive h4{text-align:center}
 .empty{padding:48px 24px;background:var(--surface);border:1px solid var(--line);color:var(--mute);text-align:center;min-height:360px;display:flex;flex-direction:column;justify-content:center}
 .empty b{display:block;color:var(--ink);font:600 18px/1.3 var(--serif);margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -160,13 +202,41 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:start;
 <header class="top">
   <div class="masthead"><div class="wrap">
     <div class="brand" id="brand">Scorpion <b>CV Builder</b></div>
-    <div class="tag">Pay with EcoCash or OneMoney</div>
+    <nav class="links" aria-label="Site">
+      <a href="#review" data-home>Free CV review</a>
+      <a href="#how">How it works</a>
+      <a href="#price">Price</a>
+      <a class="btn main" href="#builder">Build my CV</a>
+    </nav>
   </div></div>
-  <div class="wrap intro">
-    <h1>CVs, cover letters and job application letters</h1>
-    <p id="offer">Create and review your CV free. Pay once with EcoCash or OneMoney to download your CV, cover letter and job letters in Word and PDF.</p>
-  </div>
 </header>
+
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div>
+      <p class="badge">Free CV review. No account needed.</p>
+      <h1>A <em>professional CV</em> and cover letter for the job you want</h1>
+      <p id="offer">Create and review your CV free. Pay once with EcoCash or OneMoney to download your CV, cover letter and job letters in Word and PDF.</p>
+      <a class="btn main big" href="#builder">Build my CV</a>
+      <ul class="ticks">
+        <li>Five layouts that applicant tracking systems can read</li>
+        <li>Cover, resignation and other job letters included</li>
+        <li>Pay only when you want to download</li>
+      </ul>
+    </div>
+    <div class="revcard" id="review">
+      <h2>Already have a CV?<br>Get a <em>free review</em></h2>
+      <p class="lede">A score out of 100 and what to fix first.</p>
+      <div class="drop" id="heroDrop" tabindex="0" role="button">Drop your CV here or choose a file<br><small>Word (.docx), PDF or a clear photo</small></div>
+      <input type="file" id="heroFile" accept=".docx,.pdf,.txt,image/*" hidden>
+      <button class="btn outline" id="heroReview">Get my free review</button>
+      <div class="status" id="stHero"></div>
+      <div id="heroOut"></div>
+    </div>
+  </div>
+</section>
+
+<div id="builder"></div>
 <nav class="stepbar" aria-label="Steps"><div class="wrap"><div class="steps">
   <button data-step="1" aria-current="step"><b>1</b>Your details</button>
   <button data-step="2"><b>2</b>Your CV</button>
@@ -281,6 +351,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:start;
 </section>
 
 <aside class="view">
+  <div class="picker">
+    <h3>Choose a layout</h3>
+    <div class="tpls" id="tpls" role="group" aria-label="CV layout"></div>
+    <p class="hint"><span id="tplNote"></span> Every layout is one column with standard headings, so applicant tracking systems can read it.</p>
+  </div>
   <div class="vbar">
     <div class="seg" role="group" aria-label="Show">
       <button id="vCV" aria-pressed="true">CV</button>
@@ -293,6 +368,42 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:start;
   <p class="hint">The red line shows where a page ends.</p>
 </aside>
 </main>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="how">
+      <li><h3>Give us your details</h3><p>Upload your old CV or type your work history in your own words. Paste the job advert if you have it.</p></li>
+      <li><h3>Check your CV</h3><p>Pick a layout, edit anything, or ask for changes. Run the free review as often as you need.</p></li>
+      <li><h3>Write your letters</h3><p>A cover letter for the job, written from your CV, plus other letters when you need them.</p></li>
+      <li><h3>Pay and download</h3><p>Pay once from your phone, then download clean Word and PDF files.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="band alt" id="price">
+  <div class="wrap narrow">
+    <h2>One price for everything</h2>
+    <div class="plan">
+      <div class="price"><b id="homePrice">US$5.00</b><span id="homeNote">one payment</span></div>
+      <ul>
+        <li>Your CV in Word and PDF, in any layout</li>
+        <li>A cover letter and any other job letters you need</li>
+        <li>Edits and downloads while your access lasts</li>
+        <li>EcoCash or OneMoney, no card needed</li>
+      </ul>
+      <a class="btn main" href="#builder">Start free</a>
+    </div>
+  </div>
+</section>
+<section class="band" id="faq">
+  <div class="wrap narrow">
+    <h2>Common questions</h2>
+    <details class="ed"><summary>What is free?</summary><div class="in">Creating your CV, changing it, the review and the letters. You pay only to see the full preview clearly and download the files.</div></details>
+    <details class="ed"><summary>What makes a CV readable by applicant tracking systems?</summary><div class="in">One column, real text, standard headings, and no photos, charts or text boxes. All five layouts follow this. Using the words from the job advert, where they are true for you, also helps.</div></details>
+    <details class="ed"><summary>Can I use it for someone else?</summary><div class="in">Each payment covers one person. Downloads must use the name that was on the CV when you paid.</div></details>
+    <details class="ed"><summary>Where is my work saved?</summary><div class="in">On this phone or computer. Come back with the same device and browser to keep editing.</div></details>
+  </div>
+</section>
 
 <script src="js/doc.js"></script>
 <script src="js/client.js"></script>

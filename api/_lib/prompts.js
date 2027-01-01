@@ -1,6 +1,6 @@
 // House style and prompts. Clients cannot change these rules.
-const RULES = `Harvard-style CV: one column, Times New Roman, black text, section headings underlined with a rule.
-Order: name, contact line, headline bar, Professional Summary, Core Competencies, Professional Experience, Education, Certifications & Training, Additional Information, References (only if given).
+const RULES = `ATS-friendly CV: one column, plain text, standard section headings. The person picks the visual layout (font, colour, section order) separately, so do not judge or change those.
+Usual order: name, contact line, headline bar, Professional Summary, Core Competencies, Professional Experience, Education, Certifications & Training, Additional Information, References (only if given).
 Headline: three short parts separated by "  |  " (target role  |  key strength  |  qualification), short enough for one line.
 Summary: 4 to 6 sentences, written without "I", specific to the target job.
 Core Competencies: 9 or 12 short items (max about 30 characters each) so they sit three to a row.
