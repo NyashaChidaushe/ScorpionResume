@@ -7,6 +7,7 @@ const FIELDS = ['name', 'phone', 'email', 'location', 'job', 'material', 'clComp
 
 let cfg = { brand: 'Scorpion CV Builder', price: 5, currency: 'USD', days: 7, letters: [] };
 let st = load(), files = [], view = 'cv', method = 'ecocash';
+if (st.template && !Object.prototype.hasOwnProperty.call(CVDoc.TEMPLATES, st.template)) delete st.template;
 function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
 let saveT; function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }, 250); }
 const money = n => (cfg.currency === 'USD' ? 'US$' : cfg.currency + ' ') + Number(n).toFixed(2);
@@ -32,13 +33,13 @@ async function ai(action, data, status, btn) {
 }
 
 // ---------- steps ----------
-function go(n) {
+function go(n, scroll = true) {
   document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.id === 'step' + n));
   document.querySelectorAll('.steps button').forEach(b => b.dataset.step == n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
   st.step = n; save();
   if (n == 4) renderPay();
   if (n == 3 && st.cover) setView('cover'); else if (n <= 2 || n == 4) setView('cv');
-  if (innerWidth < 980) document.querySelector('.work').scrollIntoView({ block: 'start' });
+  if (scroll && innerWidth < 980) document.querySelector('.work').scrollIntoView({ block: 'start' });
 }
 document.querySelectorAll('.steps button').forEach(b => b.onclick = () => {
   if (+b.dataset.step > 1 && !st.cv) { go(1); setStatus('st1', 'Create your CV first.', true); return; }
@@ -97,6 +98,37 @@ async function readPdf(f, it) {
 }
 const fileText = () => files.filter(f => f.text).map(f => `--- ${f.name} ---\n${f.text.slice(0, 30000)}`).join('\n\n');
 const fileImages = () => files.filter(f => f.image).map(f => f.image).slice(0, 4);
+
+// ---------- free review of an uploaded CV (front page) ----------
+let heroItems = [];
+async function heroAdd(list) {
+  if (!list.length) return;
+  const before = files.length; setStatus('stHero', 'Reading your file…'); $('heroOut').innerHTML = '';
+  await addFiles([list[0]]);
+  heroItems = files.slice(before);
+  const ok = heroItems.some(f => f.text || f.image);
+  setStatus('stHero', ok ? `${list[0].name} is ready.` : 'We could not read that file. Try Word (.docx), PDF or a photo.', !ok);
+}
+$('heroDrop').onclick = () => $('heroFile').click();
+$('heroDrop').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('heroFile').click(); } };
+$('heroDrop').ondragover = e => { e.preventDefault(); $('heroDrop').classList.add('over'); };
+$('heroDrop').ondragleave = () => $('heroDrop').classList.remove('over');
+$('heroDrop').ondrop = e => { e.preventDefault(); $('heroDrop').classList.remove('over'); heroAdd(e.dataTransfer.files); };
+$('heroFile').onchange = () => { heroAdd([...$('heroFile').files]); $('heroFile').value = ''; };
+$('heroReview').onclick = async () => {
+  const text = heroItems.filter(f => f.text).map(f => f.text.slice(0, 30000)).join('\n\n');
+  const images = heroItems.filter(f => f.image).map(f => f.image).slice(0, 4);
+  if (!text.trim() && !images.length) { $('heroFile').click(); return; }
+  try {
+    const { review: r } = await ai('review', { cvText: text, images, job: st.job }, 'stHero', $('heroReview'));
+    setStatus('stHero', '');
+    const order = { high: 0, medium: 1, low: 2 };
+    const fixes = (r.issues || []).slice().sort((a, b) => (order[a.severity] ?? 3) - (order[b.severity] ?? 3)).slice(0, 4).map(i => `${i.problem} ${i.fix}`);
+    $('heroOut').innerHTML = `<div class="score"><b>${Math.max(0, Math.min(100, Number(r.score) || 0))}</b><div><strong>out of 100</strong><br>${esc(r.verdict || '')}</div></div>${list('Fix these first', fixes)}<div class="row"><a class="btn main" href="#builder" id="heroNext">Rewrite my CV</a></div>`;
+    $('heroNext').onclick = () => { go(1, false); setStatus('st1', 'Your file is attached. Add your name, then press Create my CV.'); };
+  } catch (e) {}
+};
+document.querySelector('[data-home]').onclick = () => { $('hero').hidden = false; };
 
 // ---------- write CV ----------
 $('writeCV').onclick = async () => {
@@ -207,6 +239,28 @@ async function writeLetter(isCover) {
 $('writeCover').onclick = () => writeLetter(true);
 $('writeLetter').onclick = () => writeLetter(false);
 
+// ---------- layouts ----------
+const look = () => ({ paper: 'A4', template: st.template || 'classic' });
+const SAMPLE = { name: 'Tendai Moyo', contact: 'Harare, Zimbabwe  •  +263 77 000 0000  •  tendai@example.com', headline: 'Customer Service Agent  |  Cash handling  |  Marketing certificate',
+  summary: 'Customer service worker with retail and call handling experience. Known for calm problem solving and accurate cash handling. Keeps clear records and helps new colleagues settle in.',
+  competencies: ['Customer care', 'Cash handling', 'Call handling', 'Record keeping', 'Microsoft Office', 'Teamwork', 'Stock checks', 'Complaint handling', 'Sales support'],
+  experience: [{ org: 'Example Supermarket', location: 'Harare', title: 'Cashier', dates: 'March 2022 – May 2024', bullets: ['Served customers at a busy front till', 'Balanced the till at the end of every shift', 'Resolved pricing queries and returns', 'Trained new cashiers on till procedure'] },
+    { org: 'Example Call Centre', location: 'Harare', title: 'Call Agent', dates: 'January 2021 – February 2022', bullets: ['Answered account and billing calls', 'Logged each query and followed up open cases'] }],
+  education: [{ institution: 'Example Polytechnic', location: 'Harare', qualification: 'National Certificate in Marketing', dates: '2020' }, { institution: 'Example High School', location: 'Harare', qualification: 'O Levels', dates: '2017' }],
+  additional: [{ label: 'Languages', text: 'English, Shona' }] };
+function renderTemplates() {
+  const cur = look().template;
+  $('tpls').innerHTML = Object.entries(CVDoc.TEMPLATES).map(([k, t]) => `<button type="button" data-tpl="${k}" aria-pressed="${k === cur}"><span class="mini" aria-hidden="true">${CVDoc.previewCV(SAMPLE, { template: k })}</span><span>${esc(t.label)}</span></button>`).join('');
+  $('tplNote').textContent = CVDoc.TEMPLATES[cur].note + '.';
+}
+$('tpls').onclick = e => {
+  const b = e.target.closest('[data-tpl]'); if (!b) return;
+  st.template = b.dataset.tpl; save();
+  $('tpls').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('tplNote').textContent = CVDoc.TEMPLATES[st.template].note + '.';
+  preview();
+};
+
 // ---------- preview ----------
 function setView(v) { view = v; [['cv', 'vCV'], ['cover', 'vCover'], ['letter', 'vLetter']].forEach(([k, id]) => $(id).setAttribute('aria-pressed', k === v)); preview(); }
 $('vCV').onclick = () => setView('cv'); $('vCover').onclick = () => setView('cover'); $('vLetter').onclick = () => setView('letter');
@@ -220,8 +274,9 @@ function docFor(v) {
 function preview() {
   const d = docFor(view), stage = $('stage');
   stage.classList.toggle('locked', !unlocked());
-  if (!d) { stage.innerHTML = `<div class="empty"><b>${view === 'cv' ? 'Your CV will appear here' : 'No letter yet'}</b>${view === 'cv' ? 'Fill in your details and press Create my CV.' : 'Write it on the Letters step.'}</div>`; stage.style.height = ''; $('pages').textContent = ''; return; }
-  stage.innerHTML = (d.kind === 'cv' ? CVDoc.previewCV(d.model, { paper: 'A4' }) : CVDoc.previewLetter(d.model, { paper: 'A4' })) +
+  if (!d && view !== 'cv') { stage.innerHTML = '<div class="empty"><b>No letter yet</b>Write it on the Letters step.</div>'; stage.style.height = ''; $('pages').textContent = ''; return; }
+  if (!d) { stage.classList.remove('locked'); stage.innerHTML = CVDoc.previewCV(SAMPLE, look()) + '<div class="sample">Example only</div>'; fit(); $('pages').textContent = 'Example'; $('pages').classList.remove('over'); return; }
+  stage.innerHTML = (d.kind === 'cv' ? CVDoc.previewCV(d.model, look()) : CVDoc.previewLetter(d.model, look())) +
     (unlocked() ? '' : `<div class="lockcard"><b>Your ${d.kind === 'cv' ? 'CV' : 'letter'} is ready</b><p>Pay ${esc(money(cfg.price))} once to see it clearly and download it in Word and PDF.</p><button class="btn main" data-go="4">Unlock now</button></div>`);
   fit();
 }
@@ -289,7 +344,7 @@ $('dlList').onclick = async e => {
   const [k, format] = b.dataset.dl.split(':'), d = docFor(k); if (!d) return;
   b.disabled = true; setStatus('stDl', 'Preparing your file…');
   try {
-    const r = await post('/api/export', { unlock: st.unlock, kind: d.kind, format, model: d.model, paper: 'A4' });
+    const r = await post('/api/export', { unlock: st.unlock, kind: d.kind, format, model: d.model, ...look() });
     const blob = await r.blob(), a = document.createElement('a');
     const label = k === 'cv' ? 'CV' : k === 'cover' ? 'Cover_Letter' : 'Letter';
     a.href = URL.createObjectURL(blob); a.download = `${CVDoc.cleanCV(st.cv).name.replace(/[^\p{L}\p{N}]+/gu, '_')}_${label}.${format}`;
@@ -301,14 +356,17 @@ $('dlList').onclick = async e => {
 
 // ---------- boot ----------
 for (const id of FIELDS) if (st[id] != null && $(id)) $(id).value = st[id];
-renderQ(); renderEditor(); renderReview(); renderLetters(); preview();
-go(st.cv ? (st.step || 2) : 1);
+renderTemplates(); renderQ(); renderEditor(); renderReview(); renderLetters(); preview();
+$('hero').hidden = !!st.cv;
+go(st.cv ? (st.step || 2) : 1, false);
 fetch('/api/config').then(r => r.json()).then(c => {
   cfg = { ...cfg, ...c };
   document.title = cfg.brand;
   $('offer').textContent = `Create and review your CV free. Pay ${money(cfg.price)} once with EcoCash or OneMoney to download your CV, cover letter and job letters in Word and PDF, with ${cfg.days} days of edits.`;
   $('ltType').innerHTML = (cfg.letters || []).map(l => `<option value="${esc(l.value)}">${esc(l.label)}</option>`).join('');
   if (st.ltType) $('ltType').value = st.ltType;
+  $('homePrice').textContent = money(cfg.price);
+  $('homeNote').textContent = `one payment · ${cfg.days} days access`;
   renderPay();
   if (st.order && Date.now() - (st.orderAt || 0) < 3600000) poll(20);
 }).catch(() => {});
