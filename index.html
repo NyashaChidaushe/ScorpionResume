@@ -33,7 +33,7 @@ h1,h2{font-family:var(--serif)}
 .tag{font-size:13px;color:var(--mute)}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
 .links a:not(.btn){color:var(--ink);text-decoration:none;font-weight:600}.links a:not(.btn):hover{color:var(--acc)}
-a.btn{text-decoration:none}.links a.btn{min-height:38px}
+a.btn{text-decoration:none}a.btn:not(.main){color:var(--ink)}.links a.btn{min-height:38px}
 @media(max-width:640px){.links a:not(.btn){display:none}}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -52,6 +52,20 @@ em{font-style:normal;color:var(--acc)}
 .revcard .drop{padding:30px 14px}
 .btn.outline{width:100%;margin-top:14px;border-color:var(--acc);color:var(--acc)}
 #heroOut{text-align:start}
+.why{padding-block:40px;border-top:1px solid var(--line)}
+.why>.wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,36px)}
+.tile p{margin:12px 0 0;color:var(--mute);max-width:62ch}
+.tile h2{font-size:clamp(20px,2.2vw,28px)}
+.tile .kicker{margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--acc)}
+.tile.dark{background:#0f1c2c;border-color:#0f1c2c;color:#fff}
+.tile.dark p{color:#b4c0ce}.tile.dark .kicker,.tile.dark em,.tile.dark .pill b{color:#9dbbe0}
+.tile .pill{display:inline-block;margin-top:24px;padding:10px 20px;border-radius:99px;background:#ffffff14}.pill b{font-size:17px;margin-inline-end:6px}
+.tile.tint{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;background:light-dark(#e8eef6,#1a2431)}
+.tile .stat{display:flex;flex-direction:column;margin:0}.stat b{font:700 clamp(44px,5vw,64px)/1.1 var(--serif);color:var(--acc)}
+.tile.tint .stat{margin-top:auto;padding-top:24px}
+.tile.wide{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px}.tile.wide>div{flex:1 1 300px}
+@media(max-width:860px){.why>.wrap{grid-template-columns:minmax(0,1fr)}.tile.tint{grid-column:auto;grid-row:auto}}
 .band{padding-block:48px;background:var(--surface);border-top:1px solid var(--line)}
 .band.alt{background:var(--sunk)}
 .band h2{font-size:26px;text-align:center;margin-bottom:24px}
@@ -137,6 +151,7 @@ details.ed>.in>label:first-child{margin-top:4px}
 .incl{margin:8px 0 14px;padding:0 0 14px 20px;border-bottom:1px solid var(--line)}.incl li{margin:3px 0}
 .dl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 10px;align-items:center;margin-top:10px}
 .dl span{font-weight:600}
+#consult p{margin:0 0 10px}
 .paid{color:var(--ok);font-weight:600}
 #support{margin-top:20px}
 
@@ -343,6 +358,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:start;
     <div id="unlockedBox" hidden>
       <p class="paid" id="paidNote"></p>
       <div class="dl" id="dlList"></div>
+      <div class="box" id="consult" hidden>
+        <h3>Consultant review</h3>
+        <p>Download your CV, then send it to our professional consultant for comments.</p>
+        <a class="btn" id="consultLink" target="_blank" rel="noopener">Send my CV for review</a>
+      </div>
       <div class="status" id="stDl"></div>
     </div>
     <p class="hint" id="support"></p>
@@ -369,6 +389,30 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:start;
 </aside>
 </main>
 
+<section class="why" aria-label="Why use us">
+  <div class="wrap">
+    <article class="tile dark">
+      <p class="kicker">Personalised strategy</p>
+      <h2>Not just formatting: <em>your career story</em></h2>
+      <p>Your CV is written around the job you want and what you have really done. Paste the advert, tell us your achievements, and change it until it sounds like you.</p>
+      <p class="pill"><b>Free</b> to create and change</p>
+    </article>
+    <article class="tile tint">
+      <p class="kicker">AI optimised + consultant reviewed</p>
+      <h2>Made for tracking systems, checked by a person</h2>
+      <p>AI shapes your CV around the job, with layouts that applicant tracking systems can read. After you pay, send it to our professional consultant, who reviews it and gives you comments.</p>
+      <p class="stat"><b>5</b><span>ATS-friendly layouts</span></p>
+    </article>
+    <article class="tile wide">
+      <div>
+        <p class="kicker">Feedback you can measure</p>
+        <h2>A score out of 100 and what to fix first</h2>
+        <p>The free review looks at your CV the way a recruiter would. Fix the points it raises, then run it again to see your new score.</p>
+      </div>
+      <p class="stat"><b>7</b><span>areas scored</span></p>
+    </article>
+  </div>
+</section>
 <section class="band" id="how">
   <div class="wrap">
     <h2>How it works</h2>
@@ -389,6 +433,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:start;
         <li>Your CV in Word and PDF, in any layout</li>
         <li>A cover letter and any other job letters you need</li>
         <li>Edits and downloads while your access lasts</li>
+        <li>Review by a professional consultant, on request</li>
         <li>EcoCash or OneMoney, no card needed</li>
       </ul>
       <a class="btn main" href="#builder">Start free</a>

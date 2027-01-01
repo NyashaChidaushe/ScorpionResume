@@ -296,7 +296,7 @@ function renderPay() {
   const cv = st.cv ? CVDoc.cleanCV(st.cv) : null;
   $('priceTag').textContent = money(cfg.price);
   $('priceNote').textContent = `one payment · ${cfg.days} days access`;
-  $('incl').innerHTML = [`Your CV in Word and PDF`, `A cover letter, and any other letters you need`, `Unlimited edits and downloads for ${cfg.days} days`].map(x => `<li>${esc(x)}</li>`).join('');
+  $('incl').innerHTML = [`Your CV in Word and PDF`, `A cover letter, and any other letters you need`, `Review by a professional consultant, on request`, `Unlimited edits and downloads for ${cfg.days} days`].map(x => `<li>${esc(x)}</li>`).join('');
   $('nameNote').textContent = cv?.name ? `Your bundle is for ${cv.name}. Check your name is spelled correctly before you pay.` : 'Create your CV first.';
   const ok = unlocked();
   $('lockedBox').hidden = ok; $('unlockedBox').hidden = !ok;
@@ -306,6 +306,10 @@ function renderPay() {
     const items = [['cv', 'CV'], ['cover', 'Cover letter'], ['letter', (cfg.letters.find(l => l.value === st.letterType)?.label || 'Other letter')]].filter(([k]) => docFor(k));
     $('dlList').innerHTML = items.map(([k, t]) => `<span>${esc(t)}</span><button class="btn" data-dl="${k}:docx">Word</button><button class="btn main" data-dl="${k}:pdf">PDF</button>`).join('');
   }
+  const msg = `Hello, please review my CV. Name: ${cv?.name || ''}. Payment reference: ${st.ref || ''}.`;
+  const wa = String(cfg.whatsapp || '').replace(/\D/g, '');
+  const href = wa ? `https://wa.me/${wa}?text=${encodeURIComponent(msg)}` : cfg.email ? `mailto:${cfg.email}?subject=${encodeURIComponent('CV review ' + (st.ref || ''))}&body=${encodeURIComponent(msg)}` : '';
+  $('consult').hidden = !(ok && href); if (href) $('consultLink').href = href;
   if (st.order && !ok) { $('checkBtn').hidden = false; }
   const s = [cfg.whatsapp && `WhatsApp ${cfg.whatsapp}`, cfg.email].filter(Boolean).join(' or ');
   $('support').textContent = s ? `Need help with a payment? Contact us on ${s}${st.ref ? ` and quote reference ${st.ref}` : ''}.` : '';

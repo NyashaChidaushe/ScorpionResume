@@ -14,6 +14,12 @@ clean Word and PDF files for a set number of days. No client accounts: work is s
   tied to the name on the CV, valid for `UNLOCK_DAYS`.
 - `api/export.js`: makes the Word/PDF files, only for a valid pass and the same name.
 
+## Consultant review
+
+The site tells clients a professional consultant will review their CV. Paid clients get a button that
+messages you on `SUPPORT_WHATSAPP` (or `SUPPORT_EMAIL`) with their name and payment reference; they
+attach the file and you reply with comments. Set one of the two, or the button is hidden.
+
 ## Deploy (about 15 minutes)
 
 1. Put this folder on GitHub: create a new private repository and upload all files
