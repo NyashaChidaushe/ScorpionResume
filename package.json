@@ -1,0 +1,11 @@
+{
+  "name": "scorpion-cv",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": "22.x" },
+  "dependencies": {
+    "docx": "9.5.0",
+    "paynow": "2.2.2",
+    "pdfmake": "0.2.20"
+  }
+}
